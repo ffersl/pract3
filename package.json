@@ -17,10 +17,13 @@
   },
   "dependencies": {
     "normalize.css": "^8.0.1",
-    "swiper": "^14.3.0"
+    "swiper": "^14.4.0"
   },
   "browserslist": [
     "> 1%",
     "last 2 versions"
-  ]
+  ],
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  }
 }
