@@ -46,7 +46,7 @@ const swiperContainer = document.querySelector('.brands.swiper');
 if (swiperContainer) {
   const swiper = new Swiper('.brands.swiper', {
     modules: [Pagination],
-    slidesPerView: 1.2, // <--- ИЗМЕНИЛИ ЗДЕСЬ (было 'auto')
+    slidesPerView: 1.2,
     spaceBetween: 16,
     observer: true,
     observeParents: true,
