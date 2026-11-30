@@ -9,11 +9,19 @@ const modal = document.getElementById("modal");
 const closeBtn = document.getElementById("close-btn");
 const backdrop = document.getElementById("modal-backdrop");
 
-burger.addEventListener("click", () => {
+function openSidebar() {
     modal.classList.add("isModalOpened");
     backdrop.classList.add("modal-backdrop-open");
+}
+
+burger.addEventListener("click", openSidebar);
+
+const headerActionBtns = document.querySelectorAll('.header__action--tablet');
+headerActionBtns.forEach(btn => {
+    btn.addEventListener("click", openSidebar);
 });
 
+// Логика закрытия
 closeBtn.addEventListener("click", () => {
     modal.classList.remove("isModalOpened");
     backdrop.classList.remove("modal-backdrop-open");
@@ -85,3 +93,30 @@ if (swiperContainer) {
     });
   }
 }
+
+const readMoreBtn = document.querySelector('.services__more');
+const hiddenText = document.querySelector('.services__text--desktop');
+const readMoreText = document.querySelector('.services__more-text');
+
+if (readMoreBtn && hiddenText) {
+  readMoreBtn.addEventListener('click', () => {
+    hiddenText.classList.toggle('is-visible');
+    readMoreBtn.classList.toggle('is-expanded');
+
+    if (hiddenText.classList.contains('is-visible')) {
+      readMoreText.textContent = 'Скрыть';
+    } else {
+      readMoreText.textContent = 'Читать далее';
+    }
+  });
+}
+
+const langBtns = document.querySelectorAll('.lang-btn');
+
+langBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    langBtns.forEach(b => b.classList.remove('active'));
+
+    btn.classList.add('active');
+  });
+});

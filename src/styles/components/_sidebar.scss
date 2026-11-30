@@ -55,16 +55,6 @@
     }
   }
 
-  &__logo {
-    display: flex;
-    justify-content: center;
-
-    img {
-      width: 110px;
-      height: auto;
-    }
-  }
-
   &__nav { flex-grow: 1; }
 
   &__list { list-style: none; }
@@ -98,7 +88,9 @@
 
   &__footer { display: flex; flex-direction: column; gap: 12px; }
 
-  &__contacts { display: flex; gap: 16px; margin-bottom: 8px; }  &__email {
+  &__contacts { display: flex; gap: 16px; margin-bottom: 8px; }
+
+  &__email {
     text-decoration: none;
     color: $color-text;
     font-size: 16px;
@@ -124,13 +116,27 @@
       color: $color-muted;
     }
   }
+
   &__langs {
     display: flex; gap: 16px; margin-top: 16px;
+
     .lang-btn {
-      background: none; border: none; font-size: 16px; font-weight: 500;
-      color: $color-muted; cursor: pointer; transition: color 0.2s; padding: 0;
-      &.active { color: $color-text; }
-      &:hover { color: $color-accent; }
+      background: none;
+      border: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: $color-muted;
+      cursor: pointer;
+      transition: color 0.2s;
+      padding: 0;
+
+      &.active {
+        color: $color-text;
+      }
+
+      &:hover {
+        color: $color-accent;
+      }
     }
   }
 }

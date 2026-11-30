@@ -21,6 +21,10 @@
 
     &--desktop {
         display: none;
+
+        &.is-visible {
+            display: inline;
+        }
     }
 }
 
@@ -38,12 +42,17 @@
         height: 12px;
         display: block;
         flex-shrink: 0;
+        transition: transform 0.3s ease;
     }
 
     &-text {
         font-size: 16px;
         font-weight: 500;
         color: $color-text;
+    }
+
+    &.is-expanded &-icon {
+        transform: rotate(180deg);
     }
 }
 
@@ -121,9 +130,5 @@
 
     .services__info {
         margin-top: 0;
-    }
-
-    .services__text--desktop {
-        display: inline;
     }
 }
