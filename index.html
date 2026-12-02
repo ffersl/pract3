@@ -147,7 +147,14 @@
               >
             </p>
 
-            <div class="services__more">
+            <div
+              class="services__more"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              data-text-show="Читать далее"
+              data-text-hide="Свернуть"
+            >
               <img src="/images/expend.svg" alt="" class="services__more-icon" />
               <span class="services__more-text">Читать далее</span>
             </div>
@@ -438,9 +445,9 @@
             Все цены указаны с учетом НДС. Стоимость ремонта указана на единичную услугу. Для
             получения коммерческого предложения на постоянное обслуживание, оставьте заявку.
           </p>
-          <a href="#" class="prices__link"
+          <span class="prices__link"
             >Получить коммерческое предложение <img src="/images/more.svg" alt=""
-          /></a>
+          /></span>
         </div>
       </section>
     </main>

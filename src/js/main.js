@@ -81,8 +81,10 @@ if (window.innerWidth < 768) {
 
   pricesSwiper = new Swiper('.prices__slider', {
     modules: [Pagination],
-    slidesPerView: 1.25,
+    slidesPerView: 'auto',
     spaceBetween: 16,
+    slidesOffsetBefore: 8,
+    slidesOffsetAfter: 8,
     observer: true,
     observeParents: true,
     pagination: {
@@ -205,7 +207,6 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('.modal__form').forEach((form) => {
   const phoneInput = form.querySelector('.modal__input--type--phone');
 
-  // В поле телефона оставляем только цифры и символы + ( ) -
   phoneInput.addEventListener('input', () => {
     phoneInput.value = phoneInput.value.replace(/[^\d+()\s-]/g, '');
     phoneInput.classList.remove('modal__input--invalid');
@@ -223,5 +224,35 @@ document.querySelectorAll('.modal__form').forEach((form) => {
 
     form.reset();
     closeModal();
+  });
+});
+
+const servicesMore = document.querySelector('.services__more');
+const servicesTabletText = document.querySelector('.services__text--tablet');
+const servicesDesktopText = document.querySelector('.services__text--desktop');
+
+if (servicesMore && servicesTabletText && servicesDesktopText) {
+  const servicesMoreText = servicesMore.querySelector('.services__more-text');
+
+  const toggleServicesText = () => {
+    const isExpanded = servicesMore.classList.toggle('is-expanded');
+
+    servicesTabletText.classList.toggle('is-visible', isExpanded);
+    servicesDesktopText.classList.toggle('is-visible', isExpanded);
+    servicesMore.setAttribute('aria-expanded', String(isExpanded));
+    servicesMoreText.textContent = isExpanded
+      ? servicesMore.dataset.textHide
+      : servicesMore.dataset.textShow;
+  };
+
+  servicesMore.addEventListener('click', toggleServicesText);
+}
+
+const langButtons = document.querySelectorAll('.lang-btn');
+
+langButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    langButtons.forEach((el) => el.classList.remove('active'));
+    btn.classList.add('active');
   });
 });

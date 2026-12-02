@@ -134,7 +134,7 @@
         color: $color-text;
       }
 
-      &:hover {
+      &:not(.active):hover {
         color: $color-accent;
       }
     }

@@ -27,3 +27,17 @@
     @content;
   }
 }
+
+@mixin slider-bullets {
+  .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    margin: 0 6px;
+    background: #ddd;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #b5b6bc;
+  }
+}

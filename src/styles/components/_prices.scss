@@ -1,3 +1,6 @@
+$prices-cols-tablet: minmax(0, 1fr) 96px 101px 120px;
+$prices-cols-desktop: minmax(0, 1fr) 227px 192px 120px;
+
 .prices {
   padding: 0 16px 24px;
 
@@ -31,49 +34,20 @@
 
   &__header {
     display: none;
-    padding: 16px 24px;
     color: $color-muted;
     font-size: 14px;
+    line-height: 20px;
 
     @include media-up($tablet-width) {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 120px;
+      grid-template-columns: $prices-cols-tablet;
       align-items: center;
+      padding: 28px 16px 16px;
     }
-  }
 
-  &__list {
-    @include media-up($tablet-width) {
-      display: flex;
-      flex-direction: column;
-      background-color: $color-white;
-      border-radius: 6px;
-    }
-  }
-
-  &__item {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    background-color: $color-white;
-    padding: 16px;
-    border-radius: 6px;
-    margin-bottom: 16px;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.05);
-
-    @include media-up($tablet-width) {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 120px;
-      align-items: center;
-      padding: 24px;
-      margin-bottom: 0;
-      box-shadow: none;
-      border-radius: 0;
-      border-bottom: 1px solid $color-divider;
-
-      &:last-child {
-        border-bottom: none;
-      }
+    @include media-up($desktop-width) {
+      grid-template-columns: $prices-cols-desktop;
+      padding: 28px 24px 16px;
     }
   }
 
@@ -84,19 +58,26 @@
     width: 100%;
 
     &--action {
-      align-self: flex-end;
+      grid-column: 2;
+      grid-row: 3;
+      align-self: end;
       align-items: flex-end;
-      margin-top: 8px;
+      width: auto;
+      margin-bottom: -4px;
 
       @include media-up($tablet-width) {
+        grid-column: auto;
+        grid-row: auto;
+        align-self: center;
         justify-self: end;
-        margin-top: 0;
+        margin-bottom: 0;
       }
     }
   }
 
   &__label {
     font-size: 14px;
+    line-height: 17px;
     color: $color-muted;
 
     @include media-up($tablet-width) {
@@ -106,24 +87,28 @@
 
   &__value {
     font-size: 14px;
+    line-height: 17px;
     color: $color-text;
-    line-height: 20px;
+
+    @include media-up($tablet-width) {
+      line-height: 20px;
+    }
   }
 
   &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 120px;
+    height: 32px;
+    padding: 0 14px 0 12px;
     background-color: $color-accent;
     color: $color-white;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    padding: 8px 16px;
-    border-radius: 16px;
     border: none;
+    border-radius: 16px;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: max-content;
     transition: opacity 0.2s;
 
     &:hover {
@@ -134,6 +119,10 @@
       width: 8px;
       height: 12px;
     }
+  }
+
+  &__pagination {
+    @include slider-bullets;
   }
 
   &__footer {
@@ -161,5 +150,102 @@
       width: 32px;
       height: 32px;
     }
+  }
+}
+
+.prices .prices__slider {
+  margin: 0 -16px;
+
+  @include media-up($tablet-width) {
+    margin: 0;
+  }
+}
+
+.prices__slider .prices__list {
+  @include media-up($tablet-width) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: $color-white;
+    border-radius: 6px;
+  }
+}
+
+.prices__list .prices__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 16px;
+  align-content: start;
+  width: 260px;
+  height: auto;
+  padding: 16px;
+  background-color: $color-white;
+  border-radius: 6px;
+
+  .prices__col:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  .prices__col:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  @include media-up($tablet-width) {
+    position: relative;
+    grid-template-columns: $prices-cols-tablet;
+    align-content: normal;
+    align-items: center;
+    row-gap: 0;
+    width: 100%;
+    padding: 16px 16px 17px;
+    border-radius: 0;
+
+    .prices__col:nth-child(-n + 2),
+    .prices__col:nth-child(3) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 1px;
+      background-color: #eaeaea;
+    }
+
+    &:last-child {
+      padding-bottom: 16px;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  @include media-up($desktop-width) {
+    grid-template-columns: $prices-cols-desktop;
+    padding-left: 24px;
+    padding-right: 24px;
+
+    &::after {
+      left: 24px;
+      right: 24px;
+    }
+  }
+}
+
+.prices__slider .prices__pagination.swiper-pagination {
+  position: static;
+  display: flex;
+  justify-content: center;
+  width: auto;
+  margin-top: 16px;
+
+  @include media-up($tablet-width) {
+    display: none;
   }
 }

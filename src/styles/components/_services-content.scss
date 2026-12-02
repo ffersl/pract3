@@ -17,6 +17,11 @@
 
     &--tablet {
         display: none;
+        
+        &.is-visible {
+            display: block;
+            margin-top: 16px;
+        }
     }
 
     &--desktop {
