@@ -174,7 +174,7 @@
   @media (max-width: 767px) {
     .brands .swiper-pagination {
       position: static !important;
-      margin-top: 4px !important;
+      margin-top: 12px !important;
     }
   }
 
@@ -183,7 +183,7 @@
     height: 8px;
     background: $color-line;
     opacity: 1;
-    margin: 0 4px !important;
+    margin: 0 4px;
   }
 
   .swiper-pagination-bullet-active {

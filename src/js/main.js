@@ -1,8 +1,9 @@
-import '../styles/main.scss';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import Swiper from 'swiper';
 import { Pagination } from 'swiper/modules';
+
+import '../styles/main.scss';
 
 const burger = document.getElementById("burger");
 const modal = document.getElementById("modal");
@@ -16,12 +17,11 @@ function openSidebar() {
 
 burger.addEventListener("click", openSidebar);
 
-const headerActionBtns = document.querySelectorAll('.header__action--tablet');
+const headerActionBtns = document.querySelectorAll('.header__action--tablet:not([data-modal-open])');
 headerActionBtns.forEach(btn => {
     btn.addEventListener("click", openSidebar);
 });
 
-// Логика закрытия
 closeBtn.addEventListener("click", () => {
     modal.classList.remove("isModalOpened");
     backdrop.classList.remove("modal-backdrop-open");
@@ -49,74 +49,179 @@ tabs.forEach(tab => {
   });
 });
 
-const swiperContainer = document.querySelector('.brands.swiper');
+let brandsSwiper = null;
+let equipmentSwiper = null;
+let pricesSwiper = null;
 
-if (swiperContainer) {
-  const swiper = new Swiper('.brands.swiper', {
+if (window.innerWidth < 768) {
+
+  brandsSwiper = new Swiper('.brands.swiper', {
     modules: [Pagination],
-    slidesPerView: 1.2,
+    slidesPerView: 1.25,
     spaceBetween: 16,
     observer: true,
     observeParents: true,
-    breakpoints: {
-      768: {
-        enabled: false,
-      },
-    },
     pagination: {
-      el: '.swiper-pagination',
+      el: '.brands .swiper-pagination',
       clickable: true,
     },
   });
 
-  const toggleBtn = document.querySelector('.brands-toggle');
-  const brandsContainer = document.querySelector('.brands');
-  const toggleText = toggleBtn.querySelector('.brands-toggle__text');
+  equipmentSwiper = new Swiper('.equipment__slider', {
+    modules: [Pagination],
+    slidesPerView: 1.25,
+    spaceBetween: 16,
+    observer: true,
+    observeParents: true,
+    pagination: {
+      el: '.equipment__pagination',
+      clickable: true,
+    },
+  });
 
-  if (toggleBtn && brandsContainer) {
-    toggleBtn.addEventListener('click', () => {
-      const isExpanded = brandsContainer.classList.contains('brands--expanded');
-
-      if (!isExpanded) {
-        brandsContainer.classList.add('brands--expanded');
-        toggleBtn.classList.add('brands-toggle--expanded');
-        toggleText.textContent = toggleBtn.dataset.textHide;
-      } else {
-        brandsContainer.classList.remove('brands--expanded');
-        toggleBtn.classList.remove('brands-toggle--expanded');
-        toggleText.textContent = toggleBtn.dataset.textShow;
-      }
-
-      if (swiper && swiper.enabled) {
-        swiper.update();
-      }
-    });
-  }
+  pricesSwiper = new Swiper('.prices__slider', {
+    modules: [Pagination],
+    slidesPerView: 1.25,
+    spaceBetween: 16,
+    observer: true,
+    observeParents: true,
+    pagination: {
+      el: '.prices__pagination',
+      clickable: true,
+    },
+  });
 }
 
-const readMoreBtn = document.querySelector('.services__more');
-const hiddenText = document.querySelector('.services__text--desktop');
-const readMoreText = document.querySelector('.services__more-text');
+const toggleBtn = document.querySelector('.brands-toggle');
+const brandsContainer = document.querySelector('.brands');
+const toggleText = toggleBtn ? toggleBtn.querySelector('.brands-toggle__text') : null;
 
-if (readMoreBtn && hiddenText) {
-  readMoreBtn.addEventListener('click', () => {
-    hiddenText.classList.toggle('is-visible');
-    readMoreBtn.classList.toggle('is-expanded');
+if (toggleBtn && brandsContainer) {
+  toggleBtn.addEventListener('click', () => {
+    const isExpanded = brandsContainer.classList.contains('brands--expanded');
 
-    if (hiddenText.classList.contains('is-visible')) {
-      readMoreText.textContent = 'Скрыть';
+    if (!isExpanded) {
+      brandsContainer.classList.add('brands--expanded');
+      toggleBtn.classList.add('brands-toggle--expanded');
+      toggleText.textContent = toggleBtn.dataset.textHide;
     } else {
-      readMoreText.textContent = 'Читать далее';
+      brandsContainer.classList.remove('brands--expanded');
+      toggleBtn.classList.remove('brands-toggle--expanded');
+      toggleText.textContent = toggleBtn.dataset.textShow;
+    }
+
+    if (brandsSwiper) {
+      brandsSwiper.update();
     }
   });
 }
 
-const langBtns = document.querySelectorAll('.lang-btn');
+const equipmentToggle = document.querySelector('.equipment-toggle');
+const equipmentList = document.querySelector('.equipment__list');
 
-langBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    langBtns.forEach(b => b.classList.remove('active'));
+if (equipmentToggle && equipmentList) {
+  equipmentToggle.addEventListener('click', () => {
+    const isExpanded = equipmentList.classList.contains('is-expanded');
 
-    btn.classList.add('active');
+    equipmentList.classList.toggle('is-expanded');
+    equipmentToggle.classList.toggle('equipment-toggle--expanded');
+
+    const textSpan = equipmentToggle.querySelector('.equipment-toggle__text');
+
+    if (isExpanded) {
+      textSpan.textContent = equipmentToggle.dataset.textShow || 'Показать все';
+    } else {
+      textSpan.textContent = equipmentToggle.dataset.textHide || 'Скрыть';
+    }
+
+    if (equipmentSwiper) {
+      equipmentSwiper.update();
+    }
+  });
+}
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea';
+let activeModal = null;
+let lastTrigger = null;
+
+function openModal(name, trigger) {
+  const target = document.getElementById(`modal-${name}`);
+  if (!target) return;
+
+  activeModal = target;
+  lastTrigger = trigger;
+
+  target.classList.add('modal--state--open');
+  target.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('body--scroll--locked');
+
+  const firstField = target.querySelector('.modal__input');
+  if (firstField) firstField.focus({ preventScroll: true });
+}
+
+function closeModal() {
+  if (!activeModal) return;
+
+  activeModal.classList.remove('modal--state--open');
+  activeModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('body--scroll--locked');
+
+  if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+  activeModal = null;
+  lastTrigger = null;
+}
+
+document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+  btn.addEventListener('click', () => openModal(btn.dataset.modalOpen, btn));
+});
+
+document.querySelectorAll('[data-modal-close]').forEach((el) => {
+  el.addEventListener('click', closeModal);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!activeModal) return;
+
+  if (e.key === 'Escape') {
+    closeModal();
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    const items = activeModal.querySelectorAll(FOCUSABLE);
+    const first = items[0];
+    const last = items[items.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+document.querySelectorAll('.modal__form').forEach((form) => {
+  const phoneInput = form.querySelector('.modal__input--type--phone');
+
+  // В поле телефона оставляем только цифры и символы + ( ) -
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = phoneInput.value.replace(/[^\d+()\s-]/g, '');
+    phoneInput.classList.remove('modal__input--invalid');
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const phoneDigits = phoneInput.value.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+      phoneInput.classList.add('modal__input--invalid');
+      phoneInput.focus();
+      return;
+    }
+
+    form.reset();
+    closeModal();
   });
 });

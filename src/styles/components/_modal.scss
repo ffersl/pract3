@@ -1,0 +1,194 @@
+.body--scroll--locked {
+  overflow: hidden;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.3s;
+
+  &--state--open {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    .modal--state--open & {
+      opacity: 1;
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: $color-white;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 96px;
+      left: 0;
+      width: 4px;
+      height: 40px;
+      background-color: $color-element;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .modal--state--open & {
+      transform: translateX(0);
+    }
+
+    @include media-up($tablet-width) {
+      width: 440px;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.06);
+
+      &::before {
+        top: 32px;
+        left: -4px;
+      }
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 24px;
+    left: 16px;
+    z-index: 1;
+    display: block;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+
+    &:hover {
+      opacity: 0.6;
+    }
+
+    @include media-up($tablet-width) {
+      top: 32px;
+      left: auto;
+      right: 100%;
+      margin-right: 34px;
+    }
+  }
+
+  &__content {
+    height: 100%;
+    padding: 104px 16px 24px;
+    overflow-y: auto;
+
+    @include media-up($tablet-width) {
+      padding: 40px 32px 32px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid $color-divider;
+    border-radius: 12px;
+    background-color: $color-white;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-text;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: #b5b5b9;
+    }
+
+    &:focus {
+      border-color: $color-muted;
+    }
+
+    &--type--message {
+      height: 120px;
+      padding-top: 12px;
+      resize: none;
+    }
+
+    &--invalid {
+      border-color: $color-accent;
+    }
+  }
+
+  &__agreement {
+    font-size: 14px;
+    line-height: 16px;
+    color: $color-muted;
+  }
+
+  &__link {
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__submit {
+    @include flex-center;
+    gap: 8px;
+    align-self: flex-end;
+    min-width: 136px;
+    height: 32px;
+    margin-top: 4px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 16px;
+    background-color: $color-accent;
+    color: $color-white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
